@@ -14,7 +14,11 @@
 /* make my file the kernel's current Btrieve file, unless it already is  */
 /* (a macro, not an inline member: BC 3.1 does not expand an inline one  */
 /* that contains an if)                                                  */
+#ifdef GCWINNT
+#define SELECT setbtv(bb);
+#else
 #define SELECT if (bb != ::bb) { setbtv(bb); }
+#endif
 
 /*
 Makes an empty object: no Btrieve file is attached yet.

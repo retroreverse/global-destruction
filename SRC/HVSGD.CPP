@@ -440,7 +440,11 @@ Invisible(unsigned unum)
      if (unum >= nterms) {
           return(0);
      }
+#ifdef GCWINNT
+     return((int)(usroff(unum)->flags&INVISB));
+#else
      return((int)(user[unum].flags&INVISB));
+#endif
 }
 
 /* Has the player the key to play?                                         */
@@ -451,7 +455,11 @@ MayPlay(unsigned unum)
           return(1);
      }
      othusn=unum;
+#ifdef GCWINNT
+     othusp=usroff(unum);
+#else
      othusp=&user[unum];
+#endif
      return(OtherHasKey(msgs.rawmsg(GDGAMKEY),unum));
 }
 
@@ -601,8 +609,13 @@ SendOthers(void)
 
      table=Player(usrnum)->table;
      for (i=0 ; i < nterms ; i++) {
+#ifdef GCWINNT
+          if (usroff(i)->usrcls == ACTUSR && usroff(i)->state == modnum
+           && usrnum != i && Player(i)->table == table) {
+#else
           if (user[i].usrcls == ACTUSR && user[i].state == modnum
            && usrnum != i && Player(i)->table == table) {
+#endif
                Send(i);
           }
      }
@@ -618,8 +631,13 @@ SendExcept(unsigned unum)
 
      table=Player(usrnum)->table;
      for (i=0 ; i < nterms ; i++) {
+#ifdef GCWINNT
+          if (usroff(i)->usrcls == ACTUSR && usroff(i)->state == modnum
+           && usrnum != i && i != unum && Player(i)->table == table) {
+#else
           if (user[i].usrcls == ACTUSR && user[i].state == modnum
            && usrnum != i && i != unum && Player(i)->table == table) {
+#endif
                Send(i);
           }
      }
@@ -633,8 +651,13 @@ SendTable(int table,unsigned unum)
      unsigned i;
 
      for (i=0 ; i < nterms ; i++) {
+#ifdef GCWINNT
+          if (usroff(i)->usrcls == ACTUSR && usroff(i)->state == modnum
+           && i != unum && Player(i)->table == table) {
+#else
           if (user[i].usrcls == ACTUSR && user[i].state == modnum
            && i != unum && Player(i)->table == table) {
+#endif
                Send(i);
           }
      }
@@ -1007,7 +1030,11 @@ IsHere(unsigned unum)
      int here=0;
 
      if ((unum >= nterms && unum < nterms+VIRTUALS)
+#ifdef GCWINNT
+      || (usroff(unum)->state == modnum && usroff(unum)->usrcls == ACTUSR)) {
+#else
       || (user[unum].state == modnum && user[unum].usrcls == ACTUSR)) {
+#endif
           here=1;
      }
      if (Player(unum)->table == NOTABLE) {
@@ -1122,7 +1149,11 @@ InitTables(void)
      unsigned i;
 
      for (i=0 ; i < ntables ; i++) {
+#ifdef GCWINNT
+          tables[i].deck=(char *)alcmem(decksize);
+#else
           tables[i].deck=alcmem(decksize);
+#endif
           tables[i].target=NOBODY;
      }
      for (i=0 ; i < VIRTUALS ; i++) {
@@ -2354,6 +2385,10 @@ TrimText(char *str)
 static void
 DumpMemory(char *filnam,unsigned sel)
 {
+#ifdef GCWINNT
+     (void)filnam;
+     (void)sel;
+#else
      FILE *fp;
      USHORT err;
      DESC desc;
@@ -2367,6 +2402,7 @@ DumpMemory(char *filnam,unsigned sel)
           fwrite(MK_FP(sel,0),1,(unsigned)desc.size,fp);
           fclose(fp);
      }
+#endif
 }
 
 /* HELP topic                                                              */

@@ -26,6 +26,48 @@
 #ifndef HVSSYS_H
 #define HVSSYS_H
 
+#ifdef GCWINNT
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <mem.h>
+#include <ctype.h>
+#include <io.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "gcomm.h"
+#include "majorbbs.h"
+
+/* Btrieve -> DFA compatibility wrappers (nt/wg3_compat.c) */
+DFAFILE *opnbtv(char *fn,int sz);
+void clsbtv(DFAFILE *fp);
+void setbtv(DFAFILE *fp);
+void rstbtv(void);
+void updbtv(void *buf);
+void upvbtv(void *buf,int len);
+void insbtv(void *buf);
+void invbtv(void *buf,int len);
+void delbtv(void);
+void omdbtv(int mode);
+int llnbtv(void);
+int obtbtv(void *rec,void *key,int keynum,int opt);
+int qnpbtv(int opt);
+void gabbtv(void *rec,long pos,int keynum);
+int aabbtv(void *rec,long pos,int keynum);
+long absbtv(void);
+long cntrbtv(void);
+int qrybtv(void *key,int keynum,int opt);
+
+#ifdef __cplusplus
+}
+#endif
+
+#else
+
 #ifdef __cplusplus
 extern "C" {
 
@@ -63,6 +105,8 @@ int bgnedt(int size,char *buf,int flags,char *topic,
 #else
 #include "gcomm.h"
 #include "majorbbs.h"
+#endif
+
 #endif
 
 #endif

@@ -27,7 +27,11 @@ static char TableE[18]="QRVWYC20A43BI6D";
 char Serial[10]={0};                         /* copy of the serial number  */
 static char Buffer[100]={0};                 /* a piece of the file        */
 
+#ifdef GCWINNT
+typedef GBOOL (*entryfn)(VOID);              /* an entry of struct module  */
+#else
 typedef int (*entryfn)();                    /* an entry of struct module  */
+#endif
 
 static void CheckFile(void);
 
@@ -169,10 +173,17 @@ CheckFile(void)
      unsigned k;
 
      fp=fopen("HVSGD.DLL","rb");
+#ifdef GCWINNT
+     if (fp == NULL) {
+          return;
+     }
+     size=filelength(fileno(fp))-2L;
+#else
      size=filelength(fileno(fp))-2L;
      if (fp == NULL) {
           return;
      }
+#endif
      while (!last) {
           if (size-ftell(fp) < sizeof(Buffer)) {
                last=1;

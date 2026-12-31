@@ -10,6 +10,9 @@
  **************************************************************************/
 
 #include "hvslib.h"
+#ifdef GCWINNT
+#include <stdarg.h>
+#endif
 
 /* the text pmlt() is given                                                */
 char mltbuf[2048];
@@ -105,8 +108,14 @@ msgfile::prf(int msgnum,...)
           setmbk();
      }
      msg=::getmsg(msgnum);
+#ifdef GCWINNT
+     va_start(ap,msgnum);
+     n=vsprintf(prfptr,msg,ap);
+     va_end(ap);
+#else
      ap=(va_list)(&msgnum+1);
      n=vsprintf(prfptr,msg,ap);
+#endif
      prfptr+=n;
 }
 
@@ -124,8 +133,14 @@ msgfile::pmlt(int msgnum,...)
           setmbk();
      }
      msg=::getmsg(msgnum);
+#ifdef GCWINNT
+     va_start(ap,msgnum);
+     vsprintf(mltbuf,msg,ap);
+     va_end(ap);
+#else
      ap=(va_list)(&msgnum+1);
      vsprintf(mltbuf,msg,ap);
+#endif
      ::pmlt("%s",mltbuf);
 }
 
@@ -155,9 +170,15 @@ msgfile::prfrnd(int msgnum,...)
      /* pick one of them at random */
      msgnum+=rand()%count+1;
      msg=::getmsg(msgnum);
+#ifdef GCWINNT
+     va_start(ap,msgnum);
+     n=vsprintf(prfptr,msg,ap);
+     va_end(ap);
+#else
      ap=(va_list)(&msgnum+1);
      /* format it into the output buffer */
      n=vsprintf(prfptr,msg,ap);
+#endif
      prfptr+=n;
 }
 
@@ -170,8 +191,14 @@ msgfile::prfstr(char *format,...)
      int n;
      va_list ap;
 
+#ifdef GCWINNT
+     va_start(ap,format);
+     n=vsprintf(prfptr,format,ap);
+     va_end(ap);
+#else
      ap=(va_list)(&format+1);
      n=vsprintf(prfptr,format,ap);
+#endif
      prfptr+=n;
 }
 
@@ -184,8 +211,14 @@ msgfile::pmltstr(char *format,...)
 {
      va_list ap;
 
+#ifdef GCWINNT
+     va_start(ap,format);
+     vsprintf(mltbuf,format,ap);
+     va_end(ap);
+#else
      ap=(va_list)(&format+1);
      vsprintf(mltbuf,format,ap);
+#endif
      ::pmlt("%s",mltbuf);
 }
 

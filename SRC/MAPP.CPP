@@ -13,7 +13,11 @@
 
 static void AppStart(void);
 static void AppStatus(void);
+#ifdef GCWINNT
+static GBOOL AppInject(void);
+#else
 static int AppInject(void);
+#endif
 static void AppHangup(void);
 static void AppCleanup(void);
 static void AppDelete(char *uid);
@@ -23,14 +27,23 @@ extern "C" {
 
 struct module ThisModule={
      "*",
+#ifdef GCWINNT
+     (GBOOL (*)(VOID))exit,
+     (GBOOL (*)(VOID))exit,
+#else
      (int (*)())exit,
      (int (*)())exit,
+#endif
      AppStatus,
      AppInject,
      HSLineInput,
      AppHangup,
      AppCleanup,
+#ifdef GCWINNT
+     AppDelete,
+#else
      (void (*)())AppDelete,
+#endif
      AppFinish
 };
 
@@ -84,11 +97,19 @@ AppStatus(void)
      }
 }
 
+#ifdef GCWINNT
+static GBOOL
+AppInject(void)
+{
+     return((GBOOL)pApp->Inject());
+}
+#else
 static int
 AppInject(void)
 {
      return(pApp->Inject());
 }
+#endif
 
 static void
 AppHangup(void)
@@ -165,7 +186,11 @@ MApplication::Inject()
 {
      btuxmn(othusn,prfbuf);
      btuoes(othusn,1);
+#ifdef GCWINNT
+     usroff(othusn)->flags|=INJOIP;
+#else
      user[othusn].flags|=INJOIP;
+#endif
      return(1);
 }
 

@@ -104,6 +104,9 @@ struct table {                     /* a table                              */
      unsigned target;              /*   whom the virtual players pick      */
 };
 
+#ifdef GCWINNT
+#pragma pack(push, 1)
+#endif
 struct score {                     /* a record of HVSGD.DAT                */
      char userid[UIDSIZ];
      unsigned long allkilled;
@@ -111,6 +114,9 @@ struct score {                     /* a record of HVSGD.DAT                */
      unsigned long wins;
      unsigned long overkills;
 };
+#ifdef GCWINNT
+#pragma pack(pop)
+#endif
 
 /*--- HVSGD.CPP ----------------------------------------------------------*/
 

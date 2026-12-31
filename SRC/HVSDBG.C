@@ -12,7 +12,11 @@
 
 #include "gcomm.h"
 #include "majorbbs.h"
+#ifdef GCWINNT
+#include <windows.h>
+#else
 #include "phapi.h"
+#endif
 
 typedef void (*hvsdbgfn)();
 
@@ -45,6 +49,24 @@ load leaves them harmless.
 static void
 load_debug_add_on(void)
 {
+#ifdef GCWINNT
+     debug_set_output=debug_do_nothing;
+     debug_force_reset=debug_do_nothing;
+     debug_log=debug_do_nothing;
+     debug_draw=debug_do_nothing;
+     hvsdbg_mod=LoadLibraryA("HVSDEBUG.DLL");
+     if (hvsdbg_mod != NULL) {
+          FARPROC p;
+          if ((p=GetProcAddress(hvsdbg_mod,"_DebugLog")) != NULL)
+               debug_log=(hvsdbgfn)p;
+          if ((p=GetProcAddress(hvsdbg_mod,"_DebugSetOutput")) != NULL)
+               debug_set_output=(hvsdbgfn)p;
+          if ((p=GetProcAddress(hvsdbg_mod,"_DebugForceReset")) != NULL)
+               debug_force_reset=(hvsdbgfn)p;
+          if ((p=GetProcAddress(hvsdbg_mod,"_DebugDraw")) != NULL)
+               debug_draw=(hvsdbgfn)p;
+     }
+#else
      char fail[20];                /* the system's name of a failed part   */
      int rc;                       /* result of the load                   */
 
@@ -60,4 +82,5 @@ load_debug_add_on(void)
                          (PPFN)&debug_force_reset);
           DosGetProcAddr(hvsdbg_mod,"_DebugDraw",(PPFN)&debug_draw);
      }
+#endif
 }

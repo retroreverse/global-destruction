@@ -1,0 +1,3 @@
+LIBRARY HVSGD
+EXPORTS
+    _init__gd @1

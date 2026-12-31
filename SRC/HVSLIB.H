@@ -75,7 +75,11 @@ public:
 class msgfile {
 public:
      /* +0x00 the open message file (opnmsg) */
+#ifdef GCWINNT
+     HMCVFILE mb;
+#else
      FILE *mb;
+#endif
      /* +0x04 not 0: call setmbk(mb) before each use */
      int usembk;
 
@@ -159,7 +163,11 @@ void ExitModule(void);
 void LineInput(void);
 void Sleep(int ticks);
 void HyperKill(int chan);
+#ifdef GCWINNT
+extern "C" GBOOL HSLineInput(void);
+#else
 extern "C" int HSLineInput(void);
+#endif
 void HSStatus(void);
 void NextCommand(void);
 void CharOn(void);

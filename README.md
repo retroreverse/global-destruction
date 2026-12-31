@@ -10,23 +10,24 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **DLL / Binary ID(s)** | `HVSGD.DLL` |
 | **Version(s)** | 1.02 |
 | **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
-| **DOS Byte-Exact** | Whole-DLL Exact |
-| **NT Byte-Exact** | N/A |
+| **NT Platform** | Yes (BC++ 5.0 PE32, Worldgroup 3.x NT port) |
+| **DOS Byte-Exact** | Tier 1 — Whole-DLL Exact (`cmp -s` exit 0) |
+| **NT Byte-Exact** | N/A (new Worldgroup 3.x NT port) |
 | **Humanization** | Full |
-| **Source Unification** | Single-platform clean repository |
-| **Support Utilities** | None |
+| **Source Unification** | Unified single-source DOS + NT (`#ifdef GCWINNT`) |
+| **Support Utilities** | `SRC/CRCTAIL.C` (CRC-16/ARC trailer tool) |
 
 ## Build & Verification
 
 ```bash
-python3 build.py                 # build & verify all targets (DOS, NT, utils)
-python3 build.py --target dos    # DOS only (or BUILD_TARGET=dos)
-python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
-python3 build.py --target utils  # support utilities only
+RETRO_WORKSPACE=/path/to/workspace python3 build.py                 # build & verify all targets (DOS, NT)
+RETRO_WORKSPACE=/path/to/workspace python3 build.py --target dos    # DOS only (or BUILD_TARGET=dos)
+RETRO_WORKSPACE=/path/to/workspace python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
 ```
 
-Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+For native Windows builds of the Worldgroup 3.x NT port, run `nt\BUILD.BAT` with Borland C++ 5.0 (`BC5`) and the Worldgroup 3.x SDK (`WGDEV`). See `RELEASE_NOTES.md` for NT port details and sysop installation instructions.
+
+Original per-target handoff and recovery notes are preserved in `HANDOFF.md` and `nt/`.
 
 ## Known Original Bugs & DOS/NT Notes
 
