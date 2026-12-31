@@ -11,7 +11,7 @@ put in BCC's order before the link (see "PROKEY").
 | TLINK output (`obj/LINKED.DLL`), before the trailer | 71,354 | `8fea46c9ac359583832c3febd9cd4708701d3b62007d4a73f79e18bbab52c3c6` |
 
 - **Target version:** 1.02 for The Major BBS 6 DOS; the DLL holds the version text `1.02`.
-- **Archive:** `/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games/Global Destruction/Global
+- **Archive:** `<reference-archive-path> Modules/Games/Global Destruction/Global
   Destruction 1.02 DOS.zip`, SHA-256 `6cebc4c44e08448b627ebe4db3fcaf89c57a4c957915650708163d047b77c183`.
 
 ## Build and check
